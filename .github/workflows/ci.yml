@@ -1,0 +1,21 @@
+name: Shared CI
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'tsconfig.json'
+      - 'package.json'
+      - '.github/workflows/ci.yml'
+  pull_request:
+
+jobs:
+  typecheck-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm i
+      - run: npm run typecheck --if-present
+      - run: npm test --if-present -- --run
